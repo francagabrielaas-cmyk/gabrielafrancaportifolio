@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriela Franca | Design de Post e Land Pages</title>
+  <link rel="icon" type="image/png" href="imagens/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Bristol';
+      src: local('Bristol'), local('Bristol Regular'), local('Bristol-Regular');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --rosa: #ff6b9d;
+      --rosa-claro: #ffb3c9;
+      --amarelo: #ffd93d;
+      --amarelo-escuro: #e6c235;
+      --verde: #b8e986;
+      --verde-escuro: #2d5a27;
+      --roxo: #4a3f6b;
+      --preto: #1a1a1a;
+      --branco: #fafafa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--preto);
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil nos fundos */
+    .textura {
+      position: relative;
+    }
+    .textura::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ===== HEADER / FAIXA AMARELA ===== */
+    .header-bar {
+      background: var(--amarelo);
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+    .header-bar .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-bar .logo-area img {
+      height: 32px;
+      width: auto;
+    }
+    .header-bar .logo-area span {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--preto);
+    }
+    .btn-fale {
+      background: var(--amarelo);
+      color: var(--preto);
+      border: 2px solid var(--preto);
+      padding: 0.5rem 1.25rem;
+      font-family: 'Bristol', 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.15s ease;
+    }
+    .btn-fale:hover {
+      background: var(--preto);
+      color: var(--amarelo);
+    }
+    .btn-fale:active {
+      transform: scale(0.97);
+    }
+    .header-bar {
+      transition: box-shadow 0.3s ease;
+    }
+    .header-bar.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ===== HERO (ROSA) ===== */
+    .hero {
+      background: var(--rosa);
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      position: relative;
+    }
+    .hero.textura::before { opacity: 0.06; }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      position: relative;
+      z-index: 2;
+    }
+    body.hero-loaded .hero-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-graphic {
+      width: 180px;
+      height: 180px;
+      flex-shrink: 0;
+      animation: logo-girar 12s linear infinite;
+    }
+    @keyframes logo-girar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .hero-title {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--preto);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .hero .blob {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+    .hero .blob1 { width: 120px; height: 120px; background: var(--amarelo); top: 15%; left: 10%; }
+    .hero .blob2 { width: 80px; height: 80px; background: var(--rosa-claro); bottom: 20%; right: 15%; }
+    .hero .blob3 { width: 60px; height: 60px; background: var(--amarelo); bottom: 40%; left: 20%; }
+
+    /* ===== SOBRE MIM (VERDE) ===== */
+    .sobre {
+      background: var(--verde);
+      padding: 4rem 2rem;
+      position: relative;
+    }
+    .sobre.textura::before { opacity: 0.05; }
+    .sobre-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .sobre-inner { grid-template-columns: 1fr; }
+    }
+    .sobre h2 {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 2.5rem;
+      color: var(--verde-escuro);
+      margin-bottom: 1rem;
+    }
+    .sobre p {
+      color: var(--verde-escuro);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    .sobre-foto {
+      position: relative;
+      max-width: 380px;
+    }
+    .sobre-foto img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+    .sobre .blob-pink {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: var(--rosa-claro);
+      border-radius: 50%;
+      opacity: 0.5;
+      top: -20px;
+      right: -20px;
+    }
+
+    /* ===== SERVIÇOS (AMARELO) ===== */
+    .servicos {
+      background: var(--amarelo);
+      padding: 4rem 2rem;
+      position: relative;
+    }
+    .servicos.textura::before { opacity: 0.05; }
+    .servicos h2 {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 2.5rem;
+      color: var(--roxo);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .servicos-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      .servicos-grid { grid-template-columns: 1fr; }
+    }
+    .servico-card {
+      text-align: center;
+    }
+    .servico-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      background: var(--roxo);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--branco);
+      font-size: 1.5rem;
+    }
+    .servico-card h3 {
+      font-family: 'Bristol', 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--preto);
+      margin-bottom: 0.5rem;
+    }
+    .servico-card p {
+      font-size: 0.9rem;
+      color: var(--preto);
+      opacity: 0.9;
+    }
+
+    /* ===== TRABALHOS ===== */
+    .trabalhos {
+      background: var(--rosa);
+      padding: 4rem 2rem;
+      position: relative;
+    }
+    .trabalhos.textura::before { opacity: 0.06; }
+    .trabalhos h2 {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 2.5rem;
+      color: var(--roxo);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .trabalhos-categoria {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    .trabalhos-categoria:last-child { margin-bottom: 0; }
+    .trabalhos-categoria h3 {
+      font-family: 'Bristol', 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--roxo);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+    .trabalhos-categoria .sub {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--roxo);
+      margin-bottom: 1.5rem;
+    }
+    .trabalhos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .trabalhos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .trabalho-item {
+      aspect-ratio: 9/16;
+      background: var(--branco);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    a.trabalho-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    }
+    .trabalho-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .trabalho-item.placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--roxo);
+      opacity: 0.7;
+    }
+
+    .trabalhos-land {
+      background: var(--verde);
+      padding: 4rem 2rem;
+      margin-top: 0;
+      position: relative;
+    }
+    .trabalhos-land.textura::before { opacity: 0.05; }
+    .trabalhos-land h3,
+    .trabalhos-land .sub { color: var(--verde-escuro); }
+    .trabalhos-land .trabalhos-categoria { margin-bottom: 0; }
+
+    /* ===== CONTATO (VERDE) ===== */
+    .contato {
+      background: var(--verde);
+      padding: 4rem 2rem;
+      position: relative;
+    }
+    .contato.textura::before { opacity: 0.05; }
+    .contato-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .contato-inner { grid-template-columns: 1fr; }
+    }
+    .contato h2 {
+      font-family: 'Bristol', 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--verde-escuro);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+    }
+    .contato a {
+      color: var(--verde-escuro);
+      text-decoration: none;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .contato a:hover { text-decoration: underline; }
+    .contato .instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .contato .instagram svg { width: 24px; height: 24px; }
+    .contato-blob {
+      width: 280px;
+      height: 280px;
+      background: linear-gradient(135deg, var(--rosa-claro) 0%, var(--amarelo) 50%, var(--rosa) 100%);
+      border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+      margin-left: auto;
+      animation: blob 8s ease-in-out infinite;
+    }
+    @keyframes blob {
+      0%, 100% { border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%; }
+      50% { border-radius: 40% 60% 50% 50% / 60% 40% 60% 40%; }
+    }
+
+    /* ===== LIGHTBOX (abrir imagens) ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .lightbox.ativo {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 95%;
+      max-height: 95vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox-fechar {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 2.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.25rem;
+      opacity: 0.9;
+    }
+    .lightbox-fechar:hover {
+      opacity: 1;
+    }
+
+    /* Animações ao rolar (reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal.reveal-left { transform: translateX(-24px) translateY(0); }
+    .reveal.reveal-left.visible { transform: translateX(0) translateY(0); }
+    .reveal.reveal-right { transform: translateX(24px) translateY(0); }
+    .reveal.reveal-right.visible { transform: translateX(0) translateY(0); }
+    .servicos-grid .servico-card.reveal:nth-child(1) { transition-delay: 0s; }
+    .servicos-grid .servico-card.reveal:nth-child(2) { transition-delay: 0.1s; }
+    .servicos-grid .servico-card.reveal:nth-child(3) { transition-delay: 0.2s; }
+    .servico-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .servico-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-fechar" title="Fechar">&times;</button>
+    <img src="" alt="Imagem ampliada">
+  </div>
+  <header class="header-bar">
+    <div class="logo-area">
+      <img src="imagens/logo.png" alt="Logo Gabriela Franca">
+      <span>GABRIELA FRANCA</span>
+    </div>
+    <a href="https://wa.me/5511982028548" target="_blank" rel="noopener" class="btn-fale">FALE COMIGO</a>
+  </header>
+
+  <section class="hero textura">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="hero-content">
+      <div class="hero-graphic">
+        <img src="imagens/logo.png" alt="">
+      </div>
+      <h1 class="hero-title">Gabriela Franca</h1>
+    </div>
+  </section>
+
+  <section class="sobre textura" id="sobre">
+    <div class="sobre-inner">
+      <div class="reveal reveal-left">
+        <h2>Um pouco sobre mim</h2>
+        <p>Transformo sua marca em arte. Sou designer especializada em criação de posts para redes sociais e land pages que convertem. Cada projeto é pensado para transmitir a identidade da sua marca com estratégia e criatividade.</p>
+      </div>
+      <div class="sobre-foto reveal reveal-right">
+        <div class="blob-pink"></div>
+        <img src="imagens/fotogabi.png" alt="Gabriela Franca">
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos textura" id="servicos">
+    <h2 class="reveal">Meus serviços</h2>
+    <div class="servicos-grid">
+      <div class="servico-card reveal">
+        <div class="servico-icon">✱</div>
+        <h3>Criação de Landing Pages</h3>
+        <p>Land pages profissionais e estratégicas para divulgar seus produtos e serviços.</p>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon">◇</div>
+        <h3>UX/UI Design</h3>
+        <p>Interfaces pensadas para uma experiência clara e objetiva.</p>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon">○</div>
+        <h3>Design de Post</h3>
+        <p>Posts para redes sociais que destacam sua marca e engajam seu público.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trabalhos textura" id="trabalhos">
+    <h2 class="reveal">Trabalhos</h2>
+    <div class="trabalhos-categoria reveal">
+      <h3>Design de Post</h3>
+      <p class="sub">design de post</p>
+      <div class="trabalhos-grid">
+        <a href="imagens/post1.png" class="trabalho-item lightbox-abrir" title="Ver post 1"><img src="imagens/post1.png" alt="Post 1"></a>
+        <a href="imagens/post2.png" class="trabalho-item lightbox-abrir" title="Ver post 2"><img src="imagens/post2.png" alt="Post 2"></a>
+        <a href="imagens/post3.png" class="trabalho-item lightbox-abrir" title="Ver post 3"><img src="imagens/post3.png" alt="Post 3"></a>
+        <a href="imagens/post4.png" class="trabalho-item lightbox-abrir" title="Ver post 4"><img src="imagens/post4.png" alt="Post 4"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trabalhos-land textura">
+    <div class="trabalhos-categoria reveal">
+      <h3>Land Pages</h3>
+      <p class="sub">land pages</p>
+      <div class="trabalhos-grid">
+        <a href="imagens/landingpage1.png" class="trabalho-item lightbox-abrir" title="Ver landing page 1"><img src="imagens/landingpage1.png" alt="Landing page 1"></a>
+        <a href="imagens/landingpage2.jpeg" class="trabalho-item lightbox-abrir" title="Ver landing page 2"><img src="imagens/landingpage2.jpeg" alt="Landing page 2"></a>
+        <a href="imagens/landingpage3.png" class="trabalho-item lightbox-abrir" title="Ver landing page 3"><img src="imagens/landingpage3.png" alt="Landing page 3"></a>
+        <a href="imagens/landingpage4.png" class="trabalho-item lightbox-abrir" title="Ver landing page 4"><img src="imagens/landingpage4.png" alt="Landing page 4"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato textura" id="contato">
+    <div class="contato-inner">
+      <div class="reveal reveal-left">
+        <h2>Vamos trabalhar juntos?</h2>
+        <a href="mailto:francagabrielan@gmail.com">francagabrielan@gmail.com</a>
+        <a href="https://wa.me/5511982028548" target="_blank" rel="noopener">(11) 98202-8548</a>
+        <a href="https://www.instagram.com/gabi.design/" target="_blank" rel="noopener" class="instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+      </div>
+      <div class="contato-blob reveal reveal-right" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      // Hero: entrada suave ao carregar
+      function initHero() {
+        requestAnimationFrame(function() {
+          setTimeout(function() {
+            document.body.classList.add('hero-loaded');
+          }, 200);
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHero);
+      } else {
+        initHero();
+      }
+
+      // Header: sombra ao rolar
+      var header = document.querySelector('.header-bar');
+      function onScroll() {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Animações ao entrar na tela (reveal)
+      var reveais = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { rootMargin: '0px 0px -50px 0px', threshold: 0.05 });
+      reveais.forEach(function(el) { observer.observe(el); });
+
+      // Lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = lightbox.querySelector('img');
+      var abrir = document.querySelectorAll('a.lightbox-abrir');
+
+      function abrirLightbox(e) {
+        e.preventDefault();
+        lightboxImg.src = this.getAttribute('href');
+        lightboxImg.alt = this.querySelector('img').getAttribute('alt') || 'Imagem ampliada';
+        lightbox.classList.add('ativo');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function fecharLightbox() {
+        lightbox.classList.remove('ativo');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      abrir.forEach(function(link) {
+        link.addEventListener('click', abrirLightbox);
+      });
+
+      lightbox.querySelector('.lightbox-fechar').addEventListener('click', fecharLightbox);
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) fecharLightbox();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') fecharLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
